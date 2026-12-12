@@ -4,6 +4,9 @@
 #include "gdn2pc/ring_ops.hpp"
 
 namespace gdn2pc {
+// Public, synthetic-only ablations. Defaults retain the original benchmark circuit.
+inline bool local_sum = false, compact_tree = false, log_intervals = false;
+inline int group_size = 8;
 struct Wire {
     int rows, cols, depth;
     std::shared_ptr<Cell> cell;
@@ -361,8 +364,10 @@ struct Circuit {
             return add(mat(p, u), mul(gamma, state));
         }
         auto x = local(p.rows, u.cols, std::max({p.depth, u.depth, gamma.depth, state.depth}), [=] {
-            return std::move(
-                ctx.raw({{p.get(), u.get(), true}, {gamma.get(), state.get(), false}}, true).front());
+            auto parts = ctx.raw({{p.get(), u.get(), true}, {gamma.get(), state.get(), false}}, !local_sum);
+            if (local_sum)
+                return ctx.add(std::move(parts[0]), parts[1]);
+            return std::move(parts[0]);
         });
         return ars(open(x, 64));
     }

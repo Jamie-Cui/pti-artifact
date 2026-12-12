@@ -53,7 +53,23 @@ ClearChunk clear_chunk(const Inputs& in, int base) {
         decay(i + 1, i) = alpha(i);
     for (int i = 0; i <= B; ++i)
         decay(i, i) = One;
-    for (int span = 2; span <= B; ++span)
+    // Deliberately use a direct running sum per start, independent of the circuit's prefixes.
+    if (log_intervals) {
+        for (int lo = 0; lo < B; ++lo) {
+            W sum = 0;
+            for (int hi = lo + 1; hi <= B; ++hi) {
+                const W a = alpha(hi - 1);
+                sum += a ? static_cast<W>(std::llround(-double(One) * std::log(double(a) / One))) : 16 * One;
+                if (hi == lo + 1)
+                    continue;
+                const W d = std::min(sum, 16 * One - 1);
+                const W high = static_cast<W>(One * std::exp(-double(d & ~W{255}) / One));
+                const W low_part = static_cast<W>(One * std::exp(-double(d & 255) / One));
+                decay(hi, lo) = nearest(high * low_part);
+            }
+        }
+    }
+    for (int span = 2; !log_intervals && span <= B; ++span)
         for (int lo = 0; lo + span <= B; ++lo)
             decay(lo + span, lo) = nearest(decay(lo + span, lo + span / 2) * decay(lo + span / 2, lo));
     Matrix lower(B, B, false), rhs(B, dv + dk, false), keys(dk, B, false), qp(B, dk, false),
@@ -161,8 +177,8 @@ Matrix clear_wy(const Inputs& input, Mode mode, BoundaryErrors* errors = nullptr
     const int dk = input.k.cols, dv = input.v.cols;
     const bool serial = serial_schedule(mode), fused = fused_boundary(mode);
     Matrix result(length, dv, false), carry(dk, dv, false);
-    for (int base = 0; base < count; base += serial ? 1 : 8) {
-        const int n = std::min(serial ? 1 : 8, count - base);
+    for (int base = 0; base < count; base += serial ? 1 : group_size) {
+        const int n = std::min(serial ? 1 : group_size, count - base);
         std::vector<ClearChunk> blocks;
         std::array<std::array<ClearAffine, 9>, 8> summaries;
         std::array<Matrix, 8> states;

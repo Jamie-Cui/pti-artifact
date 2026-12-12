@@ -46,6 +46,28 @@ def iswide(x):
 class Peaks:
     def __init__(self):
         self.nodes = {}
+        self.decay_counts = {}
+
+    def count_decays(self, alpha, intervals, length):
+        # Restrict all denominators to live positions. Exclude span one in the
+        # interval count, where zeros would simply duplicate input gate zeros.
+        a, d = np.asarray(alpha), np.asarray(intervals)
+        b = a.shape[-1]
+        for i in range(a.shape[1]):
+            n = min(b, length-i*b)
+            hi, lo = np.tril_indices(n+1, -2)
+            gates = a[:, i, :n] == 0
+            prefixes = np.cumsum(gates, axis=1)
+            crosses = np.pad(prefixes, ((0,0),(1,0)))
+            zero = d[:, i, hi, lo] == 0
+            reset = crosses[:, hi] != crosses[:, lo]
+            if np.any(reset & ~zero):
+                raise ArithmeticError("nonzero interval across an encoded reset")
+            for key, value in (("gates", gates.size), ("zero_gates", gates.sum()),
+                               ("prefixes", gates.size), ("zero_prefixes", (d[:,i,1:n+1,0] == 0).sum()),
+                               ("long_intervals", zero.size), ("zero_long_intervals", zero.sum()),
+                               ("zero_with_positive_inputs", (zero & ~reset).sum())):
+                self.decay_counts[key] = self.decay_counts.get(key, 0) + int(value)
 
     def add(self, name, peak, count, wraps=0):
         row = self.nodes.setdefault(name, [0, 0, 0])
@@ -62,6 +84,8 @@ class Peaks:
         return x
 
     def merge(self, other):
+        for key, count in other.decay_counts.items():
+            self.decay_counts[key] = self.decay_counts.get(key, 0) + count
         for name, counts in other.nodes.items():
             self.add(name, *counts)
 
@@ -79,6 +103,7 @@ class Peaks:
         rows = list(self.nodes.values())
         return {"global": describe((max(x[0] for x in rows), sum(x[1] for x in rows),
                                     sum(x[2] for x in rows))),
+                "decay_counts": dict(self.decay_counts),
                 "nodes": {k: describe(v) for k, v in sorted(self.nodes.items())}}
 
 
@@ -237,7 +262,7 @@ class Affine:
     bias: object
 
 
-def prepare(r, arrays, b):
+def prepare(r, arrays, b, length=None):
     q, k, v, alpha, beta = arrays
     interval = r.zeros((*alpha.shape[:-1], b + 1, b + 1))
     idx = r.i64(np.arange(b + 1))
@@ -252,6 +277,8 @@ def prepare(r, arrays, b):
         interval[..., hi, lo] = r.mul(f"interval.span_{span}", interval[..., hi, mid],
                                       interval[..., mid, lo])
         span *= 2
+    if length is not None:
+        r.peaks.count_decays(alpha, interval, length)
     decay = r.note("interval.D", interval[..., 1:, 1:])
     prefix = r.note("alpha_bar", interval[..., 1:, 0:1])
     beta = beta[..., None]
@@ -346,7 +373,7 @@ def fixed(r, inputs, mode, b=BLOCK):
                 tail[...] = ONE
             x = r.cat((x, tail), 1)
         arrays.append(x.reshape(h, chunks, b, *x.shape[2:]))
-    leaves, y, w, qp, read = prepare(r, arrays, b)
+    leaves, y, w, qp, read = prepare(r, arrays, b, t)
     fused = "fused" in mode
     state = r.note("S_initial", r.zeros((h, dk, dv)))
     ws = r.xp.zeros_like(y)
@@ -594,7 +621,15 @@ def run(args):
 
 
 def self_test(out_path=None):
-    import run_day2_qwen35_closure as day2
+    sample = Peaks()
+    a = np.array([[[0, ONE, ONE, ONE], [ONE, ONE, ONE, ONE]]])
+    d = np.full((1, 2, 5, 5), ONE)
+    d[0,0,1:,0] = 0
+    d[0,0,3,1] = 0
+    sample.count_decays(a, d, 5)
+    assert sample.decay_counts == dict(gates=5, zero_gates=1, prefixes=5, zero_prefixes=4,
+                                       long_intervals=6, zero_long_intervals=4, zero_with_positive_inputs=1)
+    import closure_qwen35 as day2
     rng = np.random.default_rng(194)
     backends = [False, True] if torch is not None else [False]
     if torch is not None:
@@ -739,7 +774,7 @@ def main():
     source.add_argument("--text-file", type=Path, nargs="+", help="local UTF-8 passages in given order")
     p.add_argument("--out", type=Path, help="fresh JSON file; model default: day4_qwen35_closing.json")
     p.add_argument("--lengths", type=int, nargs="+", choices=LENGTHS, default=LENGTHS)
-    p.add_argument("--sequences", type=int, default=1, help="disjoint real-text windows per length")
+    p.add_argument("--sequences", type=int, default=4, help="disjoint real-text windows per length")
     p.add_argument("--seed", type=int, default=20260305)
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--head-batch", type=int, default=1, help="head tile for bounded audit memory")

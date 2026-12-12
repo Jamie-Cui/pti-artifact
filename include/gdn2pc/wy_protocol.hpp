@@ -85,6 +85,7 @@ Wire inverse(Circuit& g, Wire lower) {
 struct Block {
     Wire gamma, p, w, y, qp, read, bias;
 };
+Wire log_decay(Circuit& g, Wire alpha);
 Block prepare(Circuit& g, const Head& x, int start, int t, bool needs_bias) {
     auto padded = [&](Wire a, W padding) {
         return g.local(B, a.cols, a.depth, [=, &g] {
@@ -105,7 +106,18 @@ Block prepare(Circuit& g, const Head& x, int start, int t, bool needs_bias) {
             copy_cell(out, (i + 1) * (B + 1) + i, a, i);
         return out;
     });
-    for (int span = 1; span < B; span *= 2) {
+    if (log_intervals) {
+        auto vals = log_decay(g, alpha);
+        decay = g.local(B + 1, B + 1, vals.depth, [=] {
+            auto out = decay.get();
+            int index = 0;
+            for (int hi = 2; hi <= B; ++hi)
+                for (int lo = 0; lo + 1 < hi; ++lo)
+                    copy_cell(out, hi * (B + 1) + lo, vals.get(), index++);
+            return out;
+        });
+    }
+    for (int span = 1; !log_intervals && span < B; span *= 2) {
         const int count = span * (B + 1) - (3 * span + 1) * span / 2;
         auto operand = [&](bool high) {
             return g.local(1, count, decay.depth, [=, &g] {
@@ -162,10 +174,13 @@ Block prepare(Circuit& g, const Head& x, int start, int t, bool needs_bias) {
 struct Op {
     Wire p, w, gamma, bias;
 };
-Wire apply(Circuit& g, const Op& op, Wire state, bool fused) {
+Wire apply(Circuit& g, const Op& op, Wire state, bool fused, Wire* save = nullptr) {
     if (!op.w.cell)
         return g.add(g.mat(op.p, state), op.bias);
-    return g.add(g.thin(op.p, g.mat(op.w, state), op.gamma, state, fused), op.bias);
+    auto u = g.mat(op.w, state);
+    if (save)
+        *save = u;
+    return g.add(g.thin(op.p, u, op.gamma, state, fused), op.bias);
 }
 Wire dense(Circuit& g, const Op& op) {
     if (!op.w.cell)
@@ -189,33 +204,43 @@ struct Tree {
     Tree(int lo, int hi) : lo(lo), hi(hi) {}
 };
 std::unique_ptr<Tree> tree(Circuit& g, const std::vector<Block>& blocks, int lo, int hi, bool keep,
-                           bool fused) {
+                           bool fused, std::vector<Wire>& projected) {
     auto node = std::make_unique<Tree>(lo, hi);
     if (lo + 1 == hi) {
         const auto& b = blocks[lo];
         node->op = {b.p, b.w, b.gamma, b.bias};
     } else {
         int mid = (lo + hi) / 2;
-        node->left = tree(g, blocks, lo, mid, true, fused);
-        node->right = tree(g, blocks, mid, hi, keep, fused);
+        node->left = tree(g, blocks, lo, mid, true, fused, projected);
+        node->right = tree(g, blocks, mid, hi, keep, fused, projected);
         if (keep) {
             const auto& a = node->left->op;
             const auto& b = node->right->op;
-            node->op = {g.mat(dense(g, b), dense(g, a)), {}, {}, apply(g, b, a.bias, fused)};
+            // Every subtree starting at zero is entered on the public zero state.
+            // Its parent, if present, lies on the same leftmost path.
+            const bool bias_only = compact_tree && lo == 0;
+            Wire mat{};
+            if (!bias_only)
+                mat = g.mat(dense(g, b), dense(g, a));
+            auto* save = bias_only && b.w.cell ? &projected[mid] : nullptr;
+            node->op = {mat, {}, {}, apply(g, b, a.bias, fused, save)};
         }
     }
     return node;
 }
-void descend(Circuit& g, const Tree& node, Wire state, bool zero, bool fused, std::vector<Wire>& states) {
+void descend(Circuit& g, const Tree& node, Wire state, bool zero, bool fused,
+             std::vector<Wire>& states, std::vector<Wire>& projected) {
     if (!node.left) {
         states[node.lo] = state;
         return;
     }
     const auto& left = node.left->op;
-    auto right = zero ? left.bias : apply(g, left, state, fused);
+    // This projection has exactly the same operands as the left leaf readout.
+    auto* save = compact_tree && left.w.cell ? &projected[node.lo] : nullptr;
+    auto right = zero ? left.bias : apply(g, left, state, fused, save);
     right.depth = std::max(state.depth, right.depth);
-    descend(g, *node.left, state, zero, fused, states);
-    descend(g, *node.right, right, false, fused, states);
+    descend(g, *node.left, state, zero, fused, states, projected);
+    descend(g, *node.right, right, false, fused, states, projected);
 }
 Wire assemble_cols(Circuit& g, std::vector<Wire> rows, int length, int cols) {
     int depth = 0;
@@ -256,17 +281,17 @@ Wire wy(Circuit& g, const Head& head, Mode mode) {
         std::vector<std::unique_ptr<Tree>> roots;
         std::vector<Wire> incoming;
         int depth = 0;
-        for (int i = 0; i < c; i += 8) {
-            auto root = tree(g, blocks, i, std::min(c, i + 8), i + 8 < c, fused);
+        for (int i = 0; i < c; i += group_size) {
+            auto root = tree(g, blocks, i, std::min(c, i + group_size), i + group_size < c, fused, projected);
             incoming.push_back(state);
-            if (i + 8 < c)
+            if (i + group_size < c)
                 state = i ? apply(g, root->op, state, fused) : root->op.bias;
             depth = std::max(depth, state.depth);
             roots.push_back(std::move(root));
         }
         for (std::size_t i = 0; i < roots.size(); ++i) {
             incoming[i].depth = depth;
-            descend(g, *roots[i], incoming[i], i == 0, fused, states);
+            descend(g, *roots[i], incoming[i], i == 0, fused, states, projected);
         }
     }
     int depth = 0;
@@ -409,9 +434,13 @@ Wire public_add(Circuit& g, Wire x, W value) {
         return v;
     });
 }
-enum class Table { exp_hi, exp_lo, inverse, silu_delta, softplus_delta, sigmoid_pos, inv_sqrt };
+enum class Table { neg_log, exp_hi, exp_lo, inverse, silu_delta, softplus_delta, sigmoid_pos, inv_sqrt };
 W eval_table(Table kind, std::size_t j) {
     switch (kind) {
+    case Table::neg_log:
+        if (!j)
+            return 16 * One;
+        return j >= One ? 0 : static_cast<W>(std::llround(-double(One) * std::log(double(j) / One)));
     case Table::inverse:
         return j ? (One << 6) / j : 0;
     case Table::exp_hi:
@@ -516,6 +545,33 @@ Wire lookup(Circuit& g, Wire x, int width, Table kind) {
                               return out;
                           }),
                   64);
+}
+// Q16 inputs in [0, One]. A zero contributes the saturation sentinel.
+Wire log_decay(Circuit& g, Wire alpha) {
+    auto logs = lookup(g, alpha, F + 1, Table::neg_log);
+    constexpr int count = B * (B - 1) / 2, width = F + 4, cut = 8;
+    auto diff = g.local(1, count, logs.depth, [=, &g] {
+        auto out = g.ctx.make(1, count);
+        const auto& a = logs.get();
+        auto fill = [](Words& dst, const Words& src) {
+            std::array<W, B + 1> prefix{};
+            for (int i = 0; i < B; ++i)
+                prefix[i + 1] = prefix[i] + src[i];
+            int k = 0;
+            for (int hi = 2; hi <= B; ++hi)
+                for (int lo = 0; lo + 1 < hi; ++lo)
+                    dst[k++] = prefix[hi] - prefix[lo];
+        };
+        fill(out.z, a.z);
+        if (g.ctx.party())
+            fill(out.mask, a.mask);
+        return out;
+    });
+    auto inside = sign(g, public_add(g, diff, W{0} - (W{1} << width)));
+    auto clipped = public_add(g, choose(g, inside, public_add(g, diff, W{0} - low(width)), width), low(width));
+    auto hi = g.shift(clipped, width, cut, Circuit::Shift::trunc);
+    return g.prod(lookup(g, hi, width - cut, Table::exp_hi), lookup(g, clipped, cut, Table::exp_lo),
+                  false, -1, true);
 }
 Wire softmax_qkv(Circuit& g, Wire q, Wire k, Wire v) {
     const int t = q.rows, d_head = q.cols;

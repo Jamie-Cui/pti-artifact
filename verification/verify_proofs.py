@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Finite checks for the GDN proof note. Python standard library, no generated files."""
+import argparse
 import json
 from collections import Counter
 from fractions import Fraction
@@ -619,16 +620,59 @@ def empirical():
     print(f"8K、16 头：Day 3 源码日程 {depth} 轮；Day 2 三次配对均省 {saved*356//8:,} B 和 {saved:,} 次标量 ARS。")
 
 
+def shift_checks():
+    # Exhaustive sign extension, modular bias wrap and borrow tests in small rings.
+    for n in range(3, 8):
+        ring = 1 << n
+        for f in range(1, n):
+            scale = 1 << f
+            q = ring // scale
+            for x, r in product(range(ring), repeat=2):
+                u = (x + scale//2) % ring
+                v = (u + r) % ring
+                y = (v//scale - r//scale - int(v % scale < r % scale)) % q
+                require(y == u//scale, "low-bit borrow")
+            for y, t in product(range(q), repeat=2):
+                v = (y + t + q//2) % q
+                result = v - t - q//2 + q*int(v < t)
+                require(result == (y if y < q//2 else y-q), "sign extension")
+        for bit, pad, share in product(range(2), range(2), range(ring)):
+            w = bit ^ pad
+            other = (pad - share) % ring
+            require(w == (bit ^ (share & 1) ^ (other & 1)), "borrow opening")
+            require((w + (1-2*w)*(share+other)) % ring == bit, "arithmetic borrow shares")
+
+
+def midpoint_checks():
+    one = 1 << 16
+    def mul(u, v):
+        return (u*v + one//2)//one
+    d = [one, one//2]
+    for span in range(2, 129):
+        d.append(mul(d[span//2], d[span-span//2]))
+    require(d[16:19] == [1,1,0] and d.count(0) == 111, "half-decay prefixes")
+    require(sum(129-i for i in range(2,129) if d[i] == 0) == 6216, "half-decay intervals")
+    x, y, z, w = 1, 32768, 65534, 32769
+    require((mul(x,mul(y,z)),mul(mul(x,y),mul(z,w))) == (0,1), "re-parenthesized zero")
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source-only", action="store_true", help="skip all empirical records")
+    args = parser.parse_args()
+    shift_checks()
+    midpoint_checks()
+    print("Small-ring shift identities and midpoint reset examples passed.")
     algebra_checks()
     print("定理 1：无除法 WY、块内读出、任意零位置、填充和跨组前缀通过。")
     bad = privacy_checks()
     print(f"定理 2：双方小环混合视图 TV=0；两个边界复用掩码的区分 TV={bad}。")
     round_checks()
     bound_checks()
-    print("定理 3：有符号偏移边界、全电路充分条件示例、0.5/1.0 ulp 紧例及误差递推通过。")
-    empirical()
-    print("ALL PROOF CHECKS PASSED")
+    print("定理 3–5：有符号偏移边界、全电路充分条件示例、0.5/1.0 ulp 紧例及误差递推通过。")
+    if not args.source_only:
+        empirical()
+    print("Finite diagnostics passed. This does not prove computational privacy.")
 
 
 if __name__ == "__main__":

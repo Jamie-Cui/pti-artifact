@@ -31,6 +31,8 @@ int entry(int argc, char** argv) {
                       << "  --reps R        Benchmark repetitions (default 3)\n"
                       << "  --threads N     Worker threads per computing party\n"
                       << "  --dealer-threads N  Dealer worker threads\n"
+                      << "  Synthetic WY controls: --log-intervals (serial), --local-sum (fused),\n"
+                      << "    --compact-tree and --group-size 2|4|8 (tree schedules)\n"
                       << "  --gap-ars       Enable optional single-phase gap-bit ARS (|x+h| < 2^62)\n"
                       << "  --gpu           Enable CUDA acceleration (GPU binary only)\n"
                       << "  --rtt-ms X      Emulated per-exchange RTT in ms\n"
@@ -72,6 +74,14 @@ int entry(int argc, char** argv) {
             use_gpu_dcf = true;
         else if (arg == "--gpu-dealer")
             use_gpu_dealer = true;
+        else if (arg == "--compact-tree")
+            compact_tree = true;
+        else if (arg == "--group-size")
+            group_size = integer(value());
+        else if (arg == "--log-intervals")
+            log_intervals = true;
+        else if (arg == "--local-sum")
+            local_sum = true;
         else if (arg == "--gap-ars")
             use_gap_ars = true;
         else if (arg == "--no-shm")
@@ -97,6 +107,15 @@ int entry(int argc, char** argv) {
     check(test + unix_test + bench + synthetic + unix_synthetic + !path.empty() == 1,
           "use --selftest, --selftest-unix, --verify-synthetic, --verify-fixture FILE, or --bench");
     check(source.length <= 8192 && source.heads <= 16, "T or head count exceeds supported shape");
+    if (compact_tree || group_size != 8 || log_intervals || local_sum) {
+        check(synthetic || unix_synthetic, "these comparisons require synthetic verification");
+        check(group_size == 2 || group_size == 4 || group_size == 8, "group size must be 2, 4 or 8");
+        check(!(compact_tree || group_size != 8) || mode == Mode::hybrid || mode == Mode::fused,
+              "tree options require a grouped WY schedule");
+        check(!log_intervals || mode == Mode::serial, "log comparison uses wy_serial");
+        check(!local_sum || fused_boundary(mode), "local sum requires a fused WY schedule");
+        check(!use_gap_ars && !use_gpu && !use_gpu_dealer, "comparisons use default CPU shifts");
+    }
     if (synthetic || unix_synthetic) {
         verify_one(source, mode, threads, synthetic);
     } else if (test || unix_test) {

@@ -64,7 +64,7 @@ def share_head(t, h, d):
 
 def wy_core(t, mode):
     """Linked-input WY. prepare/inverse and final readout follow Day 3's padded schedule."""
-    require(t % B == 0 and t >= 2*B, "WY ledger covers whole multi-chunk prefill")
+    require(t % B == 0 and t >= B, "WY ledger covers whole chunks")
     chunks = t // B
     # Per chunk: five dense Gram/lower/read products, seven B*D vector outputs.
     prepare = product_payload(B*B) * 5 + product_payload(B*D) * 7
@@ -76,7 +76,7 @@ def wy_core(t, mode):
     plan = "serial" if mode.endswith("serial") else "hybrid-3"
     # At B=D all carry gates are plain aligned D²-output products, except
     # the thin fused boundary which stores/opens one rescaled sum.
-    carry = fss.carry(chunks, B, plan, F, fused="fused" in mode)
+    carry = fss.carry(chunks, B, plan, F, fused="fused" in mode) if chunks > 1 else fss.Cost(0,0,0,0)
     unit = fss.product(D*D, F).online
     gates, remainder = divmod(carry.online, unit)
     require(remainder == 0, "unaligned carry gate count")
@@ -152,9 +152,7 @@ def components(t):
 
 
 def make_ledger():
-    import audit_benchmark_reports as audit
-    data = audit.read_day3()
-    anchors = check_anchors(data)
+    """Logical rows, without external measurement dependencies."""
     rows = []
     for t in LENGTHS:
         gdn, attention, common = components(t)
@@ -191,60 +189,7 @@ def make_ledger():
                                  "section includes the private input and output steps and network-time estimates.",
                                  extrapolation="16384 is gate-count extrapolation outside the Day 3 executable's "
                                  "8192 limit. Native 8Q/2KV d=256 and fused serial are derived at every T."),
-                source_sha256={f:audit.sha(f) for f in (*audit.FILES, "day3_gdn_2pc_batched.cpp",
-                                "day1b_fss_carry_ledger.py", "day4_full_model_ledger.py")},
-                day3_TCP_anchors=anchors, rows=rows)
-
-
-def report(ledger):
-    import audit_benchmark_reports as audit
-    s = ["# Day 4 full-model communication ledger", "",
-         "One text prefill runs from linked masked embeddings to shared last-token logits. Every model total is "
-         "a calculation. The Qwen3.5-0.8B rows replace 18 of the 24 native full-attention layers with GDN. "
-         "The pure-softmax comparator repeats the same gated 8Q/2KV, d=256 causal attention layer 24 times. "
-         "Both use hidden width 1024, SwiGLU width 3584 and vocabulary 248320.", "",
-         "## Per-inference bytes", "",
-         "Online sums both parties’ application sends. Offline sums the dealer records for both parties. "
-         "The last two columns divide pure-softmax bytes by the corresponding model bytes, rounded to three decimals.",
-         "", *audit.table("T", "Model / GDN schedule", "Online B", "Offline dealer B", "Online ratio", "Dealer ratio")]
-    bases = {r["T"]:r for r in ledger["rows"] if r["mode"]=="softmax_attn"}
-    for r in ledger["rows"]:
-        base = bases[r["T"]]
-        s.append(audit.row(r["T"], TITLES[r["mode"]], r["online_B"], r["offline_dealer_B"],
-                           *(f"{base[k]/r[k]:.3f}×" for k in ("online_B","offline_dealer_B"))))
-    s += ["", "## What the totals include", "",
-          "- **GDN layers.** Q/K/V, z, a and b projections, depthwise convolution, SiLU, Q/K normalization "
-          "and query scale, decay and beta gates, the 16-head WY core (d=b=128), gated RMSNorm and O projection.",
-          "- **Full-attention layers.** Q/K/V and output-gate projections, learned Q/K norms, partial RoPE "
-          "on 64 dimensions, score scaling, causal QK, row maxima, exponent and reciprocal LUTs, normalized "
-          "weighted V, sigmoid gate and O. The eight query heads reuse two projected KV heads.",
-          "- **Both architectures.** Two layer norms and gate/up/SiLU/product/down FFN per layer, local "
-          "residual adds, final normalization and last-token vocabulary projection. Batch size one, 64-bit "
-          "ring and 16 fraction bits. The JSON gives the layer-weighted component sums for every row.", "",
-          "## Evidence and composition", "",
-          "The generator reconstructs each Day 3 standalone mixer's byte-aligned openings and serialized dealer "
-          "records. Both byte counts agree exactly at every recorded shape below, including 8K softmax at H=1. "
-          "Softmax follows the 32-row tile and reciprocal bit-width boundaries in the C++ source. WY counts "
-          "the dense padded products, triangular inverse, and the schedule-specific carry and readout gates.", "",
-          *audit.table("T","H","d","Standalone Day 3 mode","TCP online B","Dealer record B")]
-    for a in ledger["day3_TCP_anchors"]:
-        s.append(audit.row(a["T"],a["heads"],a["head_dim"],a["mode"],*a["standalone_TCP"].values()))
-    s += ["", "For a linked model, the frontend already supplies opened masked inputs with matching masks. "
-          "The ledger charges each standalone input opening once in the anchor and removes it at composition "
-          "(`16 × T × H × (3d+2)` B for the Day 3 harness, including its two dummy gates for softmax). "
-          "The model counts the 8Q/2KV attention circuit on linked inputs directly. This assumes compatible "
-          "mask interfaces across stages. Starting with additive-only embeddings would additionally require a masked opening (16 × T × 1024 online B) and its mask provisioning. Native shape costs come from gate counts with d=256 value outputs.",
-          "", "Frontend, output, norm, logits and FFN use the local Day 1b SIGMA/FuseFSS-style "
-          "logical packed-bit schedule for FSS keys and linked bilinear correlations. Mixer dealer records use "
-          "the C++ serialized widths. Logical stages pack each party’s bits once per component. The final norm and logits add two padding bits per party to the dealer keys. This mixed-format ledger excludes initial sharing, seed/weight provisioning "
-          "outside that contract and transport headers. No complete model tape or end-to-end run was measured.",
-          "", "At 512, 2048 and 8192, three WY schedules have 16-head TCP anchors. Fused serial uses "
-          "one fewer raw opening and ARS per interior boundary output. At 16384 all cores are "
-          "gate-count extrapolations beyond the executable’s 8192-token limit. These projections cover "
-          "communication only. They supply no long-context accuracy or elapsed-time measurement.",
-          "", "Regenerate with `python3 -B day4_full_model_ledger.py`. Use `--check` to verify both files "
-          "against the source records and exact component sums."]
-    return "\n".join(s) + "\n"
+                rows=rows)
 
 
 # End-to-end view. Preserve the linked-embedding report above as a separate scope.
@@ -265,6 +210,8 @@ def wy_rounds(t, mode):
     levels = (B - 1).bit_length()
     # Seven balanced interval levels, two lower-panel weights, fourteen inverse products, solve.
     solved = 1 + gate * (levels + 2 + 2 * levels + 1)
+    if chunks == 1:
+        return solved + gate
     bias = solved + gate
     if mode.endswith("serial"):
         # First state is J; interior states reuse the rounded W*S for readout.
@@ -317,27 +264,68 @@ def weight_words(gdn, att):
             "swiglu": 24 * 3 * h * FFN, "rmsnorm": 49 * h}
 
 
-def local_tcp_cohorts():
-    """Use the same 8K cohort choice as the Day 3 audit. Permit source-only deployments."""
-    root = Path(__file__).resolve().parent
-    if not (root / "audit_benchmark_reports.py").is_file():
-        return []
-    import audit_benchmark_reports as audit
-    if not all((root / name).is_file() for name in audit.FILES):
-        return []
-    docs, groups, _, _, _ = audit.read_day3()
-    chosen = {id(r) for rows in groups.values() for r in rows if r["heads"] == H and r["mode"] in WY}
-    sources = []
-    for name, doc in docs.items():
-        rows = [r for r in doc["benchmarks"] if id(r) in chosen]
-        if rows:
-            sources.append(("day3", Path(name), dict(configuration=doc["configuration"], benchmarks=rows)))
-    return sources
+def proxy_components(t, hybrid):
+    """Match the default serialized CPU/GPU proxy gates (both parties, decimal bytes)."""
+    g = 18 if hybrid else 0
+    a = 24 - g
+    ch, heads, q = t * H * D, t * H, t * 8 * 256
+    hidden, ff = t * HIDDEN, t * FFN
+
+    def shift(n):
+        return gate(n, key(F)+24 + key(64-F)+24, 1, 64-F, 1, 64)
+
+    def clip(n, width):
+        return gate(n, key(63)+1 + 24, 1, width)
+
+    def activation(n):
+        # abs/sign, gap shift to Q6, clip, lookup, final select
+        return (clip(n, 64) + gate(n, key(10)+32, 1, 64) + clip(n, 10)
+                + gate(n, key(10)+16 + 24, 64, 64))
+
+    def norm(rows, dim, gain):
+        k = F - 6 + (dim.bit_length()-1 if gain else 0)
+        return (product_payload(rows*dim)*(2+int(gain)) + gate(rows, key(k)+32, 1, 64)
+                + clip(rows, 13) + gate(rows, key(13)+16, 64))
+
+    exp = (clip(heads, 20) + gate(heads, key(8)+24, 1, 12)
+           + gate(heads, key(12)+16 + key(8)+16, 64, 64) + product_payload(heads, gap=True))
+    # No dt_bias in the proxy. The initial embedding rows and vocabulary projection
+    # are provisioned independently. Neither needs an online opening.
+    words = sum(weight_words(g, a).values()) - g*H + hidden
+    return {
+        "provision": Payload(0, 32*words),
+        "norm": norm(t, HIDDEN, True)*48 + norm(1, HIDDEN, True)
+                + (norm(heads, D, False)*2 + norm(heads, D, True))*g + norm(t*10, 256, True)*a,
+        "silu_softplus": activation(ff)*24 + activation(4*ch+heads)*g,
+        "sigmoid": activation(heads)*g + activation(q)*a,
+        "ffn_and_head": product_payload(3*ff+hidden)*24 + product_payload(VOCAB),
+        "gdn": (product_payload(8*ch+3*heads+hidden) + shift(ch) + exp + wy_core(t,"wy_fused_serial"))*g,
+        "attn": (product_payload(3*q+2*t*512+hidden) + shift(t*10*64) + softmax_core(t,8,256))*a,
+        "pre_scale": shift(q)*a,
+    }
+
+
+def proxy_cost(t, hybrid):
+    return sum(proxy_components(t, hybrid).values(), Payload())
+
+
+def online_delta(t, hybrid):
+    """Break down the proxy minus logical online payload. Keep final wire padding explicit."""
+    g = 18 if hybrid else 0
+    a, h = 24-g, t*H
+    norms = (fss.normalized(t, HIDDEN, F, True).serial(48) + fss.normalized(1, HIDDEN, F, True)
+             + (fss.normalized(2*h, D, F, False) + fss.normalized(h, D, F, True)).serial(g)
+             + fss.normalized(t*10, 256, F, True).serial(a))
+    base = dict(norm=norms, silu_softplus=fss.silu(F).batch(t*FFN*24+(4*h*D+h)*g),
+                sigmoid=fss.sigmoid(F).batch(h*g+t*2048*a),
+                pre_scale=fss.scaled(t*(t+1)//2*8*a, F))
+    parts = proxy_components(t, hybrid)
+    return {k: parts[k].online_B - logical(v).online_B for k,v in base.items()}
 
 
 def measured_inputs(files):
     matches = defaultdict(list)
-    sources = [(day, path, json.loads(path.read_text())) for day, path in files] if files else local_tcp_cohorts()
+    sources = [(day, path, json.loads(path.read_text())) for day, path in files]
     for day, path, data in sources:
         cfg = data.get("configuration", {})
         require(isinstance(data.get("benchmarks"), list) and cfg.get("source_sha256"),
@@ -527,7 +515,7 @@ def main():
     p.add_argument("--day4-json", type=Path, action="append", default=[], help="Day 4 TCP checkpoint, repeatable")
     p.add_argument("--json", action="store_true", help="emit complete end-to-end JSON on stdout")
     p.add_argument("--out", type=Path, help="write complete end-to-end JSON to a fresh file")
-    p.add_argument("--check", action="store_true", help="check the colocated audit JSON and Markdown reports")
+    p.add_argument("--check", action="store_true", help="check linked, I/O and proxy accounting from source alone")
     args = p.parse_args()
     files = [("day3", x) for x in args.day3_json] + [("day4", x) for x in args.day4_json]
     data = end_to_end(files)
@@ -545,30 +533,23 @@ def main():
             print(row["T"], row["model"], "  ".join(
                 f"{g} {v['online_bytes']/1e9:.3f}/{v['dealer_bytes_total']/1e12:.3f}/{v['online_rounds']}"
                 for g, v in row["groups"].items()))
-    # With the archival inputs installed, retain the existing report-generation and --check entry points.
-    # A staged remote runner with only the Python sources can always compute the end-to-end table.
-    root = Path(__file__).resolve().parent
-    archive_tools = ("audit_benchmark_reports.py", "run_day3_bench.py", "run_day4_bench.py",
-                     "day3_gdn_2pc_batched.cpp")
-    if args.check or (not (files or args.json or args.out) and all((root / f).is_file() for f in archive_tools)):
-        import audit_benchmark_reports as audit
-        if args.check or all((root / f).is_file() for f in audit.FILES):
-            archived = make_ledger()
-            require(len(archived["rows"]) == len(data["rows"]), "model coverage differs")
-            for linked, full in zip(archived["rows"], data["rows"]):
-                require((linked["T"], linked["mode"]) == (full["T"], full["model"]), "model identity differs")
-                io = full["groups"]["Embedding / I/O"]
-                for key, total_key in (("online_B", "online_bytes"), ("offline_dealer_B", "dealer_bytes_total")):
-                    require(full["total"][total_key] == linked[key] + io[total_key], "model I/O reconciliation")
-            archived["end_to_end"] = data
-            narrative = report(archived) + "\n## Private token IDs to client logits\n\n"
-            narrative += "\n\n".join(data["assumptions"]) + "\n\n" + end_table(data) + "\n"
-            for ext, content in (("json", json.dumps(archived, indent=2) + "\n"), ("md", narrative)):
-                path = root / f"day4_full_model_ledger.{ext}"
-                if args.check:
-                    require(path.read_text() == content, f"stale {path.name}")
-                else:
-                    path.write_text(content)
+    if args.check:
+        linked = make_ledger()["rows"]
+        require(len(linked) == len(data["rows"]), "model coverage differs")
+        for row, full in zip(linked, data["rows"]):
+            t, mode = row["T"], row["mode"]
+            require((t, mode) == (full["T"], full["model"]), "row identity differs")
+            io = full["groups"]["Embedding / I/O"]
+            for k, j in (("online_B", "online_bytes"), ("offline_dealer_B", "dealer_bytes_total")):
+                require(full["total"][j] == row[k] + io[j], "model I/O reconciliation")
+            if mode in ("wy_fused_serial", "softmax_attn"):
+                hybrid = mode == "wy_fused_serial"
+                cost = proxy_cost(t, hybrid)
+                delta = online_delta(t, hybrid)
+                require(sum(delta.values()) == cost.online_B - row["online_B"], "proxy online delta")
+                if not args.json:
+                    print("Proxy", t, mode, f"{cost.online_B/1e9:.3f} GB {cost.offline_dealer_B/1e12:.3f} TB",
+                          "online change (B)", delta, "provision (dealer B)", proxy_components(t,hybrid)["provision"].offline_dealer_B)
 
 
 if __name__ == "__main__":

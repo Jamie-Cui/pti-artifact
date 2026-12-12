@@ -389,6 +389,10 @@ void print_run(const Source& source, Mode mode, const Run& run, const char* kind
               << ",\"gpu\":" << (use_gpu ? "true" : "false")
               << ",\"gpu_dealer\":" << (use_gpu_dealer ? "true" : "false")
               << ",\"gpu_dcf\":" << (use_gpu_dcf ? "true" : "false")
+              << ",\"compact_tree\":" << (compact_tree ? "true" : "false")
+              << ",\"local_sum\":" << (local_sum ? "true" : "false")
+              << ",\"group_size\":" << group_size
+              << ",\"log_intervals\":" << (log_intervals ? "true" : "false")
               << ",\"gap_ars\":" << (use_gap_ars ? "true" : "false")
               << ",\"shm_ipc\":" << (use_shm ? "true" : "false")
               << ",\"layers\":" << (e2e_mode(mode) ? e2e_layers : 1)
