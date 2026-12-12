@@ -1,0 +1,4727 @@
+{
+  "revision": "2b48083dfa97c3cbf0220cf1a5e6cffe0a511157",
+  "torch": "2.9.1+cpu",
+  "numpy": "2.2.6",
+  "threads": 48,
+  "seed": 5301,
+  "layer_layout": [
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention"
+  ],
+  "loaded_text_tensors": 320,
+  "missing_text_keys": 0,
+  "sampled_gdn_layers_zero_based": [
+    0,
+    12,
+    22
+  ],
+  "lengths": [
+    512,
+    2048,
+    8192
+  ],
+  "counts": [
+    1,
+    1,
+    1
+  ],
+  "calibration_per_long_length": 1,
+  "fidelity_per_short_length": 1,
+  "fixed_grid_heads": [
+    0,
+    8
+  ],
+  "matrix_norm_stride": 128,
+  "sequences": [
+    {
+      "length": 512,
+      "index": 0,
+      "token_sha256": "cec0b8a99f9124a19f8875858b4c0b007a5e7f83e1f09ece81c6ff0aa0dde35b",
+      "layers": {},
+      "fidelity": {
+        "32": {
+          "logit_cosine": 0.9997796670504631,
+          "max_abs_logit_diff": 0.5089364051818848,
+          "top1_agreement": 1,
+          "top5_set_agreement": 1,
+          "top5_overlap_fraction": 1.0,
+          "reference_top1_in_fixed_top5": 1,
+          "wraps": 0,
+          "checked_ring_values": 1067360256,
+          "replaced_gdn_layers": 18
+        },
+        "64": {
+          "logit_cosine": 0.999856429929556,
+          "max_abs_logit_diff": 0.3697648048400879,
+          "top1_agreement": 1,
+          "top5_set_agreement": 1,
+          "top5_overlap_fraction": 1.0,
+          "reference_top1_in_fixed_top5": 1,
+          "wraps": 0,
+          "checked_ring_values": 823173120,
+          "replaced_gdn_layers": 18
+        }
+      },
+      "native_next_token": 19781,
+      "wall_seconds": 10.85695941396989
+    },
+    {
+      "length": 2048,
+      "index": 0,
+      "token_sha256": "bb0024c325df18faa4e1a9a0aa728e33a1d03f6dc5baf6b68031ac0eeefe7f99",
+      "layers": {
+        "0": {
+          "fp32_chunk_vs_recurrent_max_abs": 6.556510925292969e-07,
+          "passes_fp32": true,
+          "coefficient_quantiles": {
+            "abs_q": {
+              "min": 0.0,
+              "p1": 1.9194888100173557e-05,
+              "p50": 0.0022071494022384286,
+              "p99": 0.027995915170758924,
+              "max": 0.08826977759599686
+            },
+            "abs_k": {
+              "min": 0.0,
+              "p1": 0.00026333659916417674,
+              "p50": 0.0332528967410326,
+              "p99": 0.3282790043950069,
+              "max": 0.995357096195221
+            },
+            "abs_v": {
+              "min": 6.666596163995564e-10,
+              "p1": 0.00014976232720073312,
+              "p50": 0.013245943002402782,
+              "p99": 0.27842453032732006,
+              "max": 5.530251502990723
+            },
+            "alpha": {
+              "min": 9.00769664440304e-05,
+              "p1": 0.0024699869100004435,
+              "p50": 0.9987963438034058,
+              "p99": 1.0,
+              "max": 1.0
+            },
+            "beta": {
+              "min": 0.018149707466363907,
+              "p1": 0.07315245270729065,
+              "p50": 0.40034307539463043,
+              "p99": 0.9933712482452393,
+              "max": 0.9987308382987976
+            },
+            "abs_L_strict": {
+              "min": 3.3182097190675392e-127,
+              "p1": 1.6316996123076077e-75,
+              "p50": 0.02624965738378432,
+              "p99": 0.31059251451716424,
+              "max": 0.9523625048625861
+            },
+            "abs_B": {
+              "min": 0.0,
+              "p1": 7.071524505351472e-91,
+              "p50": 0.004969683190484934,
+              "p99": 0.12426182289725651,
+              "max": 3.7984246856021286
+            },
+            "state_spectral": {
+              "min": 0.0717239990590394,
+              "p1": 0.10569239234941673,
+              "p50": 1.9248690736730747,
+              "p99": 16.83659791522114,
+              "max": 17.8463297116228
+            },
+            "state_inf": {
+              "min": 0.16802503437601635,
+              "p1": 0.19132865657332346,
+              "p50": 1.8927602914604984,
+              "p99": 36.87915622857772,
+              "max": 39.34338543212659
+            },
+            "alpha_fp32_zero_count": 0,
+            "alpha_le_2^-16_count": 0,
+            "state_samples": 272
+          },
+          "fixed_point": [
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.08775522501035646,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5737324637181853
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023023173822612937,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.7095091297060188
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6886423326983488,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6886423326983488,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6886423326983488,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6880873587266236,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6880873587266236,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6880873587266236,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6870251752382215,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6870251752382215,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6870251752382215,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6870251752382215,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6870251752382215,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.005971301582029529,
+                "p95": 0.6870251752382215,
+                "p99": 1.0,
+                "max": 1.0896205201939908
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            }
+          ]
+        },
+        "12": {
+          "fp32_chunk_vs_recurrent_max_abs": 1.4901161193847656e-07,
+          "passes_fp32": true,
+          "coefficient_quantiles": {
+            "abs_q": {
+              "min": 1.776405550435456e-10,
+              "p1": 2.8778897813026558e-05,
+              "p50": 0.0023517587687820196,
+              "p99": 0.03268774211406701,
+              "max": 0.08232611417770386
+            },
+            "abs_k": {
+              "min": 6.390859397242821e-09,
+              "p1": 0.0003747614187886938,
+              "p50": 0.03467516042292118,
+              "p99": 0.34094770908355576,
+              "max": 0.9989741444587708
+            },
+            "abs_v": {
+              "min": 2.942215360235423e-10,
+              "p1": 0.00012578874273458496,
+              "p50": 0.007948365993797779,
+              "p99": 0.4023973152041431,
+              "max": 10.776450157165527
+            },
+            "alpha": {
+              "min": 0.059898704290390015,
+              "p1": 0.3902800849080086,
+              "p50": 0.9972631335258484,
+              "p99": 0.9999978542327881,
+              "max": 0.9999998807907104
+            },
+            "beta": {
+              "min": 0.0003080753667745739,
+              "p1": 0.009369100285694003,
+              "p50": 0.22923942655324936,
+              "p99": 0.8356618696451182,
+              "max": 0.9955350160598755
+            },
+            "abs_L_strict": {
+              "min": 1.0514333307691161e-17,
+              "p1": 4.752075084836806e-09,
+              "p50": 0.031711968470298224,
+              "p99": 0.27257208249112896,
+              "max": 0.6674216248105569
+            },
+            "abs_B": {
+              "min": 1.432781464364492e-21,
+              "p1": 1.4877844137266097e-10,
+              "p50": 0.0018332452219496022,
+              "p99": 0.08140525348285439,
+              "max": 6.487397923326341
+            },
+            "state_spectral": {
+              "min": 0.03201830528443593,
+              "p1": 0.05946255033717669,
+              "p50": 1.297266184648369,
+              "p99": 8.985495534014323,
+              "max": 10.158239497499107
+            },
+            "state_inf": {
+              "min": 0.1051569298900426,
+              "p1": 0.16210435210924515,
+              "p50": 1.4490587430424102,
+              "p99": 21.076448004894505,
+              "max": 22.148459740533713
+            },
+            "alpha_fp32_zero_count": 0,
+            "alpha_le_2^-16_count": 0,
+            "state_samples": 272
+          },
+          "fixed_point": [
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07328804465940902,
+                "p95": 0.17332652167664214,
+                "p99": 0.38761644370782383,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07333488993878204,
+                "p95": 0.1726729989607362,
+                "p99": 0.3930470641391514,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07309170948287899,
+                "p95": 0.17178905881328366,
+                "p99": 0.3811990301723836,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07462869944291717,
+                "p95": 0.17936596998100118,
+                "p99": 0.38896539580636397,
+                "max": 1.0953568364127135
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07446516916150435,
+                "p95": 0.1738773446371098,
+                "p99": 0.3928390914089033,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07456656796559213,
+                "p95": 0.17645689113239094,
+                "p99": 0.38896539580636397,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07592232839105997,
+                "p95": 0.18284264217380708,
+                "p99": 0.38761644370782383,
+                "max": 1.0
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0756131540602977,
+                "p95": 0.18424110626872672,
+                "p99": 0.38761644370782383,
+                "max": 1.0
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07561146098196833,
+                "p95": 0.18424110626872672,
+                "p99": 0.38761644370782383,
+                "max": 1.0
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07603116387102665,
+                "p95": 0.18193058971563272,
+                "p99": 0.3764435916986586,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07582252486976693,
+                "p95": 0.1820526579497608,
+                "p99": 0.3764435916986586,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07582252486976693,
+                "p95": 0.1820526579497608,
+                "p99": 0.3764435916986586,
+                "max": 1.1095557049756641
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023451668432744134,
+                "p95": 0.06891809539648452,
+                "p99": 0.16756344752674193,
+                "max": 0.6655054715202506
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023313690781943806,
+                "p95": 0.07017364346167287,
+                "p99": 0.1705013166168046,
+                "max": 0.6719978702502966
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023361758303987068,
+                "p95": 0.0695006671904197,
+                "p99": 0.17079564405881964,
+                "max": 0.695566544068679
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.02406471831270927,
+                "p95": 0.07165429670447139,
+                "p99": 0.16905916459572679,
+                "max": 0.6894371287322232
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023986311966023712,
+                "p95": 0.07105860151030476,
+                "p99": 0.1660670714225626,
+                "max": 0.681993535197417
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.02391231711408944,
+                "p95": 0.07115909655751737,
+                "p99": 0.16614348221990657,
+                "max": 0.6775466847072393
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.024291600688258683,
+                "p95": 0.07421352708756229,
+                "p99": 0.17255214150974996,
+                "max": 0.6809717723895267
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.024292852153030068,
+                "p95": 0.07346600592641067,
+                "p99": 0.17417879217053384,
+                "max": 0.6837492643032487
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.024318407797393655,
+                "p95": 0.07257367750458091,
+                "p99": 0.17417879217053384,
+                "max": 0.6837492643032487
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.024220717515007012,
+                "p95": 0.0708955719049787,
+                "p99": 0.1673568859124002,
+                "max": 0.6509325300285429
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.024335905105675487,
+                "p95": 0.07141330599115281,
+                "p99": 0.16815958605921918,
+                "max": 0.6509325300285429
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.024335905105675487,
+                "p95": 0.07141330599115281,
+                "p99": 0.16815958605921918,
+                "max": 0.6509325300285429
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006387423560712544,
+                "p95": 0.019946410276512026,
+                "p99": 0.048003606802023674,
+                "max": 0.24984948213853125
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006351528255762637,
+                "p95": 0.019767405981522313,
+                "p99": 0.049134223432692525,
+                "max": 0.23839058443741035
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0063653517005567975,
+                "p95": 0.019702903602537104,
+                "p99": 0.04791675402548673,
+                "max": 0.23371330148334912
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006391700978511708,
+                "p95": 0.020309745505458048,
+                "p99": 0.04895463256136443,
+                "max": 0.2395873253242233
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006392372491462631,
+                "p95": 0.020291606177021766,
+                "p99": 0.048278439408679215,
+                "max": 0.23789472649365667
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006395516684256083,
+                "p95": 0.020552643747588348,
+                "p99": 0.04776256009267026,
+                "max": 0.23349577565025584
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006318312292497869,
+                "p95": 0.020803082501076715,
+                "p99": 0.04924766064705209,
+                "max": 0.22443758187001753
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006350246118254337,
+                "p95": 0.020664141418186507,
+                "p99": 0.04881399179438039,
+                "max": 0.23353271726954852
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006339719730671694,
+                "p95": 0.020664141418186507,
+                "p99": 0.04881399179438039,
+                "max": 0.23353271726954852
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0062457171024444275,
+                "p95": 0.020440554233661392,
+                "p99": 0.0482896337519762,
+                "max": 0.22257316467120883
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0062558476730986,
+                "p95": 0.020428610284804118,
+                "p99": 0.049440435959730994,
+                "max": 0.2242693695935606
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0062558476730986,
+                "p95": 0.020428610284804118,
+                "p99": 0.049440435959730994,
+                "max": 0.2242693695935606
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            }
+          ]
+        },
+        "22": {
+          "fp32_chunk_vs_recurrent_max_abs": 8.195638656616211e-08,
+          "passes_fp32": true,
+          "coefficient_quantiles": {
+            "abs_q": {
+              "min": 2.472205329340227e-09,
+              "p1": 2.3798540696589042e-05,
+              "p50": 0.002887398935854435,
+              "p99": 0.027338599506765503,
+              "max": 0.08807741105556488
+            },
+            "abs_k": {
+              "min": 1.4353100930009077e-08,
+              "p1": 0.0002761776611441746,
+              "p50": 0.022913814522325993,
+              "p99": 0.39420457512140183,
+              "max": 0.9662501215934753
+            },
+            "abs_v": {
+              "min": 1.4551915228366852e-09,
+              "p1": 0.00026601064426358786,
+              "p50": 0.02215936779975891,
+              "p99": 0.34528684943914134,
+              "max": 4.875176429748535
+            },
+            "alpha": {
+              "min": 0.00830045249313116,
+              "p1": 0.02792072478681803,
+              "p50": 0.9795575737953186,
+              "p99": 0.9999983906745911,
+              "max": 0.9999999403953552
+            },
+            "beta": {
+              "min": 0.001454562763683498,
+              "p1": 0.01249594965018332,
+              "p50": 0.6712609529495239,
+              "p99": 0.9932609039545058,
+              "max": 0.9988816380500793
+            },
+            "abs_L_strict": {
+              "min": 1.4939053273426414e-89,
+              "p1": 3.8508388224935304e-54,
+              "p50": 0.04026578964967542,
+              "p99": 0.9115266496127531,
+              "max": 0.9912691416939506
+            },
+            "abs_B": {
+              "min": 7.407869086959266e-95,
+              "p1": 5.8299771814609065e-64,
+              "p50": 0.0037759037672881563,
+              "p99": 0.20417676448734998,
+              "max": 3.7876387245268006
+            },
+            "state_spectral": {
+              "min": 0.11049257345546913,
+              "p1": 0.15261422397311883,
+              "p50": 1.2768164424360706,
+              "p99": 5.870335182566982,
+              "max": 7.014844912666582
+            },
+            "state_inf": {
+              "min": 0.28729226656944096,
+              "p1": 0.3415874082920165,
+              "p50": 3.401006313291049,
+              "p99": 15.049312834073064,
+              "max": 15.725738700946765
+            },
+            "alpha_fp32_zero_count": 0,
+            "alpha_le_2^-16_count": 0,
+            "state_samples": 272
+          },
+          "fixed_point": [
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06433592570131687,
+                "p95": 0.19835669423120134,
+                "p99": 0.24923965855115607,
+                "max": 0.4022422098261129
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0648762259397092,
+                "p95": 0.1983549338382084,
+                "p99": 0.24923965855115607,
+                "max": 0.39746540276005765
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0648762259397092,
+                "p95": 0.1983549338382084,
+                "p99": 0.24923965855115607,
+                "max": 0.39746540276005765
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06180868189571435,
+                "p95": 0.1904086042029629,
+                "p99": 0.24561808475983257,
+                "max": 0.4134497629184647
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06193630440744964,
+                "p95": 0.19027008881588986,
+                "p99": 0.24561808475983257,
+                "max": 0.4134497629184647
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06193630440744964,
+                "p95": 0.19027008881588986,
+                "p99": 0.24561808475983257,
+                "max": 0.4134497629184647
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.061555884725926185,
+                "p95": 0.18286171061509743,
+                "p99": 0.23786557105023987,
+                "max": 0.4162467939324476
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.061555884725926185,
+                "p95": 0.18286171061509743,
+                "p99": 0.23786557105023987,
+                "max": 0.4162467939324476
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.061555884725926185,
+                "p95": 0.18286171061509743,
+                "p99": 0.23786557105023987,
+                "max": 0.4162467939324476
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.05997670180745973,
+                "p95": 0.17269084439183366,
+                "p99": 0.22819101465313707,
+                "max": 0.4162467939324476
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.05997670180745973,
+                "p95": 0.17269084439183366,
+                "p99": 0.22819101465313707,
+                "max": 0.4162467939324476
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.05997670180745973,
+                "p95": 0.17269084439183366,
+                "p99": 0.22819101465313707,
+                "max": 0.4162467939324476
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.019056117877689467,
+                "p95": 0.07574753176368171,
+                "p99": 0.0988379544324172,
+                "max": 0.19409101049351588
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.018966886692404553,
+                "p95": 0.07564166437355606,
+                "p99": 0.09823656355950405,
+                "max": 0.18969361668812484
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.018966886692404553,
+                "p95": 0.07564166437355606,
+                "p99": 0.09817067741812252,
+                "max": 0.18969361668812484
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.017702620134278254,
+                "p95": 0.07267299389943835,
+                "p99": 0.09570989721929422,
+                "max": 0.20183600458827253
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.017702620134278254,
+                "p95": 0.07269041484342918,
+                "p99": 0.09570989721929422,
+                "max": 0.20183600458827253
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.017702620134278254,
+                "p95": 0.07269041484342918,
+                "p99": 0.09570989721929422,
+                "max": 0.20183600458827253
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.01662828028440603,
+                "p95": 0.06888538387947991,
+                "p99": 0.08975397580925312,
+                "max": 0.20183600458827253
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.01662828028440603,
+                "p95": 0.06888538387947991,
+                "p99": 0.08980790518039912,
+                "max": 0.20183600458827253
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.01662828028440603,
+                "p95": 0.06888538387947991,
+                "p99": 0.08980790518039912,
+                "max": 0.20183600458827253
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016045090376817853,
+                "p95": 0.06455485023849544,
+                "p99": 0.08697804620264102,
+                "max": 0.1732238529775343
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016045090376817853,
+                "p95": 0.06455485023849544,
+                "p99": 0.08697804620264102,
+                "max": 0.1732238529775343
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016045090376817853,
+                "p95": 0.06455485023849544,
+                "p99": 0.08697804620264102,
+                "max": 0.1732238529775343
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.00451711947689113,
+                "p95": 0.022641665103274325,
+                "p99": 0.03163452006841919,
+                "max": 0.06601963449781618
+              },
+              "wraps": 0,
+              "checked_ring_values": 47060992,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004512860987082926,
+                "p95": 0.022657006300578972,
+                "p99": 0.0317553374937767,
+                "max": 0.06442485105529402
+              },
+              "wraps": 0,
+              "checked_ring_values": 71955832,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004512860987082926,
+                "p95": 0.022657006300578972,
+                "p99": 0.0317553374937767,
+                "max": 0.06442485105529402
+              },
+              "wraps": 0,
+              "checked_ring_values": 78771576,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004579865973922939,
+                "p95": 0.021435428534260993,
+                "p99": 0.031340494308919914,
+                "max": 0.0800327696138143
+              },
+              "wraps": 0,
+              "checked_ring_values": 31148032,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004579865973922939,
+                "p95": 0.02140364252045287,
+                "p99": 0.03114928755866642,
+                "max": 0.07884249437656524
+              },
+              "wraps": 0,
+              "checked_ring_values": 46258300,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004579865973922939,
+                "p95": 0.02140364252045287,
+                "p99": 0.03114928755866642,
+                "max": 0.07884249437656524
+              },
+              "wraps": 0,
+              "checked_ring_values": 47765628,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004258393186460483,
+                "p95": 0.020151110258585896,
+                "p99": 0.02757503108721504,
+                "max": 0.08135636575286377
+              },
+              "wraps": 0,
+              "checked_ring_values": 24487936,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004258393186460483,
+                "p95": 0.020151110258585896,
+                "p99": 0.02757503108721504,
+                "max": 0.08135636575286377
+              },
+              "wraps": 0,
+              "checked_ring_values": 31827968,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004258393186460483,
+                "p95": 0.020151110258585896,
+                "p99": 0.02757503108721504,
+                "max": 0.08135636575286377
+              },
+              "wraps": 0,
+              "checked_ring_values": 32286720,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004065353671806153,
+                "p95": 0.018491402854232574,
+                "p99": 0.025944663964252514,
+                "max": 0.06419423138041662
+              },
+              "wraps": 0,
+              "checked_ring_values": 23750656,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004065353671806153,
+                "p95": 0.018491402854232574,
+                "p99": 0.025944663964252514,
+                "max": 0.06419423138041662
+              },
+              "wraps": 0,
+              "checked_ring_values": 27486208,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004065353671806153,
+                "p95": 0.018491402854232574,
+                "p99": 0.025944663964252514,
+                "max": 0.06419423138041662
+              },
+              "wraps": 0,
+              "checked_ring_values": 27551744,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            }
+          ]
+        }
+      },
+      "fidelity": {
+        "32": {
+          "logit_cosine": 0.9996593399936685,
+          "max_abs_logit_diff": 0.500435471534729,
+          "top1_agreement": 1,
+          "top5_set_agreement": 1,
+          "top5_overlap_fraction": 1.0,
+          "reference_top1_in_fixed_top5": 1,
+          "wraps": 0,
+          "checked_ring_values": 4485316608,
+          "replaced_gdn_layers": 18
+        },
+        "64": {
+          "logit_cosine": 0.9997162720249495,
+          "max_abs_logit_diff": 0.4213549494743347,
+          "top1_agreement": 1,
+          "top5_set_agreement": 1,
+          "top5_overlap_fraction": 1.0,
+          "reference_top1_in_fixed_top5": 1,
+          "wraps": 0,
+          "checked_ring_values": 3526262784,
+          "replaced_gdn_layers": 18
+        }
+      },
+      "native_next_token": 264,
+      "wall_seconds": 64.20337815582752
+    },
+    {
+      "length": 8192,
+      "index": 0,
+      "token_sha256": "d40b3ca3ae9edeeab9ef709a8ed64448f108118e86396e877ac3fcec94f267cd",
+      "layers": {
+        "0": {
+          "fp32_chunk_vs_recurrent_max_abs": 2.0265579223632812e-06,
+          "passes_fp32": true,
+          "coefficient_quantiles": {
+            "abs_q": {
+              "min": 0.0,
+              "p1": 1.9402888301556232e-05,
+              "p50": 0.0022045839577913284,
+              "p99": 0.02789405519142747,
+              "max": 0.08827146142721176
+            },
+            "abs_k": {
+              "min": 0.0,
+              "p1": 0.0002674265793757513,
+              "p50": 0.03309187851846218,
+              "p99": 0.3296754255890845,
+              "max": 0.992047131061554
+            },
+            "abs_v": {
+              "min": 1.7644197214394808e-10,
+              "p1": 0.00014832180022494867,
+              "p50": 0.013092302717268467,
+              "p99": 0.2784211039543152,
+              "max": 5.602330207824707
+            },
+            "alpha": {
+              "min": 1.9407118088565767e-05,
+              "p1": 0.0020816856995224953,
+              "p50": 0.9987835586071014,
+              "p99": 1.0,
+              "max": 1.0
+            },
+            "beta": {
+              "min": 0.019935108721256256,
+              "p1": 0.07205099269747733,
+              "p50": 0.3896138072013855,
+              "p99": 0.9932081520557403,
+              "max": 0.9992233514785767
+            },
+            "abs_L_strict": {
+              "min": 5.917648859520183e-133,
+              "p1": 3.639663584165851e-76,
+              "p50": 0.02613592415213724,
+              "p99": 0.3081382895711968,
+              "max": 0.9594867773399361
+            },
+            "abs_B": {
+              "min": 0.0,
+              "p1": 2.2602082668021792e-91,
+              "p50": 0.004873520835143057,
+              "p99": 0.12341130977618231,
+              "max": 3.9098559686024714
+            },
+            "state_spectral": {
+              "min": 0.014861541294785036,
+              "p1": 0.07291232982458891,
+              "p50": 2.120173952649304,
+              "p99": 21.996234662061497,
+              "max": 22.96785365706323
+            },
+            "state_inf": {
+              "min": 0.019991471700588723,
+              "p1": 0.18661284905796652,
+              "p50": 2.012887154429107,
+              "p99": 63.576433907680965,
+              "max": 68.63166622816972
+            },
+            "alpha_fp32_zero_count": 0,
+            "alpha_le_2^-16_count": 0,
+            "state_samples": 1040
+          },
+          "fixed_point": [
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06345176260496647,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.5274915741098383
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.016324991180890296,
+                "p95": 1.0,
+                "p99": 1.0,
+                "max": 1.73167418808691
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.708309609212177,
+                "p99": 1.0,
+                "max": 1.3640919201837332
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.708309609212177,
+                "p99": 1.0,
+                "max": 1.3640919201837332
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.708309609212177,
+                "p99": 1.0,
+                "max": 1.3640919201837332
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7081420045898764,
+                "p99": 1.0,
+                "max": 1.3640919201837332
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7081420045898764,
+                "p99": 1.0,
+                "max": 1.3640919201837332
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7081420045898764,
+                "p99": 1.0,
+                "max": 1.3640919201837332
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7081420045898764,
+                "p99": 1.0,
+                "max": 1.3480253587710929
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7081420045898764,
+                "p99": 1.0,
+                "max": 1.3480253587710929
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7081420045898764,
+                "p99": 1.0,
+                "max": 1.3480253587710929
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7080938408454135,
+                "p99": 1.0,
+                "max": 1.3480253587710929
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7080938408454135,
+                "p99": 1.0,
+                "max": 1.3480253587710929
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004008555210103674,
+                "p95": 0.7080938408454135,
+                "p99": 1.0,
+                "max": 1.3480253587710929
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            }
+          ]
+        },
+        "12": {
+          "fp32_chunk_vs_recurrent_max_abs": 2.682209014892578e-07,
+          "passes_fp32": true,
+          "coefficient_quantiles": {
+            "abs_q": {
+              "min": 2.29709612442619e-10,
+              "p1": 2.911003621193231e-05,
+              "p50": 0.002372449147514999,
+              "p99": 0.03224139157682642,
+              "max": 0.08366520702838898
+            },
+            "abs_k": {
+              "min": 1.6613798115017175e-09,
+              "p1": 0.0003823231236310675,
+              "p50": 0.034773167222738266,
+              "p99": 0.3433447375893592,
+              "max": 0.9995778799057007
+            },
+            "abs_v": {
+              "min": 7.748894859105349e-10,
+              "p1": 0.00012673841483774593,
+              "p50": 0.007967622485011816,
+              "p99": 0.40977731794118816,
+              "max": 10.870908737182617
+            },
+            "alpha": {
+              "min": 0.0786760225892067,
+              "p1": 0.3981176233291626,
+              "p50": 0.9971423447132111,
+              "p99": 0.9999973177909851,
+              "max": 0.9999998211860657
+            },
+            "beta": {
+              "min": 0.0018394450889900327,
+              "p1": 0.015118423718959094,
+              "p50": 0.22328943759202957,
+              "p99": 0.833343655467033,
+              "max": 0.9952993392944336
+            },
+            "abs_L_strict": {
+              "min": 3.245697219299323e-19,
+              "p1": 1.5874506314243718e-09,
+              "p50": 0.031867879653314606,
+              "p99": 0.26952869480931285,
+              "max": 0.7316189149157498
+            },
+            "abs_B": {
+              "min": 3.788933500690854e-22,
+              "p1": 3.153693540796194e-11,
+              "p50": 0.0018458187840193043,
+              "p99": 0.0771499037216905,
+              "max": 7.549121370680723
+            },
+            "state_spectral": {
+              "min": 0.033470393762845746,
+              "p1": 0.23034502706855678,
+              "p50": 1.418365270309771,
+              "p99": 9.485487898710923,
+              "max": 10.622993937340421
+            },
+            "state_inf": {
+              "min": 0.11042964030339922,
+              "p1": 0.38878205947591404,
+              "p50": 1.5402056789725693,
+              "p99": 21.19970873846634,
+              "max": 31.266193508626074
+            },
+            "alpha_fp32_zero_count": 0,
+            "alpha_le_2^-16_count": 0,
+            "state_samples": 1040
+          },
+          "fixed_point": [
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06963770791828783,
+                "p95": 0.14701787570768957,
+                "p99": 0.3838478213534524,
+                "max": 1.1892257751782171
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07001642003916486,
+                "p95": 0.1476553548789861,
+                "p99": 0.3907805663645154,
+                "max": 1.2139091031499307
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06996510007624307,
+                "p95": 0.14758367926465718,
+                "p99": 0.3880515965188908,
+                "max": 1.1892257751782171
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0708972928421217,
+                "p95": 0.15070166220336548,
+                "p99": 0.3892507996607261,
+                "max": 1.1936649450281964
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.071348074125522,
+                "p95": 0.15008804032180814,
+                "p99": 0.3844833087514737,
+                "max": 1.1936649450281964
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07139313877153255,
+                "p95": 0.15008864615306491,
+                "p99": 0.388493841267395,
+                "max": 1.1936649450281964
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07290986087014899,
+                "p95": 0.15388327753450648,
+                "p99": 0.38115579579361486,
+                "max": 1.0513418815632618
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07292245616180625,
+                "p95": 0.15480853004697548,
+                "p99": 0.38169824250069895,
+                "max": 1.0513418815632618
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07308789376363174,
+                "p95": 0.15505957999674666,
+                "p99": 0.38390704021182703,
+                "max": 1.0513418815632618
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07385573063948779,
+                "p95": 0.15783252402223355,
+                "p99": 0.3782294807969524,
+                "max": 1.094600698185306
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07372167688263499,
+                "p95": 0.15841816831953015,
+                "p99": 0.3800412878500073,
+                "max": 1.0513418815632618
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.07372167688263499,
+                "p95": 0.15836319470922108,
+                "p99": 0.3800412878500073,
+                "max": 1.0513418815632618
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.022286861603429617,
+                "p95": 0.061800287119337466,
+                "p99": 0.1960571920246105,
+                "max": 0.821325091375305
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.02224103617769911,
+                "p95": 0.06211867404989543,
+                "p99": 0.19291406642796244,
+                "max": 0.865409030134869
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.022225604117807773,
+                "p95": 0.06198917967475819,
+                "p99": 0.19414029317861672,
+                "max": 0.8722874370107032
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.022775784592477668,
+                "p95": 0.06289892079016819,
+                "p99": 0.19929419905457857,
+                "max": 0.8073362701261066
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.022761533429846104,
+                "p95": 0.06274183682338304,
+                "p99": 0.19615672341714008,
+                "max": 0.8791720522990667
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.022756730556163368,
+                "p95": 0.06271765166049045,
+                "p99": 0.19471526855019852,
+                "max": 0.8250208260936187
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023258461148420752,
+                "p95": 0.0639405936554933,
+                "p99": 0.1995696742811358,
+                "max": 0.8187240975135579
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023312663575672757,
+                "p95": 0.06394274477523033,
+                "p99": 0.20238719256656515,
+                "max": 0.8187240975135579
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023327200140735388,
+                "p95": 0.06397323977788058,
+                "p99": 0.20152535632868662,
+                "max": 0.8187240975135579
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.02358271543936822,
+                "p95": 0.06333081939218885,
+                "p99": 0.20287068945858583,
+                "max": 0.8268765659184707
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023670340157738702,
+                "p95": 0.06322984066739583,
+                "p99": 0.20076521290966604,
+                "max": 0.8268765659184707
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.023668143413253642,
+                "p95": 0.06324331639480514,
+                "p99": 0.20128314815068116,
+                "max": 0.8268765659184707
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0062235597396930265,
+                "p95": 0.017822654986179347,
+                "p99": 0.05639140728776691,
+                "max": 0.32871929590405896
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006212298335708962,
+                "p95": 0.017712976590591227,
+                "p99": 0.05634729396161664,
+                "max": 0.32438666817628786
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006193262314366966,
+                "p95": 0.017728912769380427,
+                "p99": 0.05577593274709291,
+                "max": 0.33520914221909276
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006139110489442939,
+                "p95": 0.017764244275040975,
+                "p99": 0.0556838541714812,
+                "max": 0.33894532890248247
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006126788756444755,
+                "p95": 0.017695553045806382,
+                "p99": 0.05652207907673201,
+                "max": 0.33256484106338685
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0061325108613841245,
+                "p95": 0.01781761809644654,
+                "p99": 0.056316979804079445,
+                "max": 0.3376284373652606
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006111261685733022,
+                "p95": 0.0178906501034092,
+                "p99": 0.05634505964158898,
+                "max": 0.2777948146454992
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.00610563713721253,
+                "p95": 0.017874698050064065,
+                "p99": 0.056351239303303,
+                "max": 0.2711415957413267
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0061076830610194265,
+                "p95": 0.017737061648868773,
+                "p99": 0.05627341508035976,
+                "max": 0.2803692753501195
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006082938727466111,
+                "p95": 0.01789925673129753,
+                "p99": 0.05701430352119945,
+                "max": 0.30681287484364167
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.00607438731809231,
+                "p95": 0.017998221078323405,
+                "p99": 0.05705205566615008,
+                "max": 0.31387497486500704
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.006073529805796181,
+                "p95": 0.01797677677778743,
+                "p99": 0.05712164618081432,
+                "max": 0.30698927432581513
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            }
+          ]
+        },
+        "22": {
+          "fp32_chunk_vs_recurrent_max_abs": 1.341104507446289e-07,
+          "passes_fp32": true,
+          "coefficient_quantiles": {
+            "abs_q": {
+              "min": 3.228320388792838e-12,
+              "p1": 2.1137930070835863e-05,
+              "p50": 0.0028043065685778856,
+              "p99": 0.027597389370202938,
+              "max": 0.08811291307210922
+            },
+            "abs_k": {
+              "min": 1.8890893294098987e-09,
+              "p1": 0.00027569443482207135,
+              "p50": 0.02259353455156088,
+              "p99": 0.39241799116134635,
+              "max": 0.9693470001220703
+            },
+            "abs_v": {
+              "min": 5.384208634495735e-10,
+              "p1": 0.0002655973425135016,
+              "p50": 0.022628611885011196,
+              "p99": 0.34019652903079967,
+              "max": 4.7867431640625
+            },
+            "alpha": {
+              "min": 0.0036678363103419542,
+              "p1": 0.026549650449305774,
+              "p50": 0.9779143035411835,
+              "p99": 0.9999986290931702,
+              "max": 0.9999999403953552
+            },
+            "beta": {
+              "min": 0.0024388767778873444,
+              "p1": 0.016243770979344846,
+              "p50": 0.692779004573822,
+              "p99": 0.9928444564342499,
+              "max": 0.9996507167816162
+            },
+            "abs_L_strict": {
+              "min": 3.7860424950987912e-93,
+              "p1": 1.5048960708191832e-55,
+              "p50": 0.045507969811851914,
+              "p99": 0.9169047843823114,
+              "max": 0.9914079037926553
+            },
+            "abs_B": {
+              "min": 1.9654130732467632e-98,
+              "p1": 1.4716036284535107e-65,
+              "p50": 0.004080127615416345,
+              "p99": 0.21181342484058505,
+              "max": 4.09027640071082
+            },
+            "state_spectral": {
+              "min": 0.09785170803572461,
+              "p1": 0.1596569556728571,
+              "p50": 1.2976472890671729,
+              "p99": 6.953740493630557,
+              "max": 7.738493208229086
+            },
+            "state_inf": {
+              "min": 0.28002836683260673,
+              "p1": 0.369810530131769,
+              "p50": 4.084139905792794,
+              "p99": 15.252817520827033,
+              "max": 15.99393004231611
+            },
+            "alpha_fp32_zero_count": 0,
+            "alpha_le_2^-16_count": 0,
+            "state_samples": 1040
+          },
+          "fixed_point": [
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06248433702324428,
+                "p95": 0.2012910365303738,
+                "p99": 0.26452245569679655,
+                "max": 0.7059526142038748
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06294897123549426,
+                "p95": 0.20146834051609658,
+                "p99": 0.26487991117369664,
+                "max": 0.7059526142038748
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.06294897123549426,
+                "p95": 0.20146834051609658,
+                "p99": 0.26487991117369664,
+                "max": 0.7059526142038748
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.060552125342986714,
+                "p95": 0.19314136230949489,
+                "p99": 0.2561806851977008,
+                "max": 0.754252281648578
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.060552125342986714,
+                "p95": 0.19329790796968682,
+                "p99": 0.25684698930444433,
+                "max": 0.754252281648578
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.060552125342986714,
+                "p95": 0.19329790796968682,
+                "p99": 0.25684698930444433,
+                "max": 0.754252281648578
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.058135727109036944,
+                "p95": 0.18450616800669928,
+                "p99": 0.24540923731172679,
+                "max": 0.7096233524861342
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.058135727109036944,
+                "p95": 0.18450616800669928,
+                "p99": 0.24540923731172679,
+                "max": 0.7096233524861342
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.058135727109036944,
+                "p95": 0.18450616800669928,
+                "p99": 0.24540923731172679,
+                "max": 0.7096233524861342
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.05561372742315657,
+                "p95": 0.1776684190160453,
+                "p99": 0.2338745373391943,
+                "max": 0.7096233524861342
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.05561372742315657,
+                "p95": 0.1776684190160453,
+                "p99": 0.2338745373391943,
+                "max": 0.7096233524861342
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 12,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.05561372742315657,
+                "p95": 0.1776684190160453,
+                "p99": 0.2338745373391943,
+                "max": 0.7096233524861342
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.018571176825598418,
+                "p95": 0.07710419408837396,
+                "p99": 0.10223596136943718,
+                "max": 0.3057127685831346
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.018520067847845337,
+                "p95": 0.07711926512986911,
+                "p99": 0.10240102429499726,
+                "max": 0.3033400163895817
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.018520067847845337,
+                "p95": 0.07714667623273479,
+                "p99": 0.10240102429499726,
+                "max": 0.3033400163895817
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.01729346055854307,
+                "p95": 0.07387925016333406,
+                "p99": 0.09952529291258497,
+                "max": 0.3033400163895817
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.01729346055854307,
+                "p95": 0.07406192792398766,
+                "p99": 0.09950644096600968,
+                "max": 0.3033400163895817
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.01729346055854307,
+                "p95": 0.07406192792398766,
+                "p99": 0.09950644096600968,
+                "max": 0.3033400163895817
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.015604617738852555,
+                "p95": 0.07046105788390648,
+                "p99": 0.09469816587156264,
+                "max": 0.2924025508448354
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.015604617738852555,
+                "p95": 0.07047461054857619,
+                "p99": 0.09469816587156264,
+                "max": 0.2924025508448354
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.015604617738852555,
+                "p95": 0.07047461054857619,
+                "p99": 0.09469816587156264,
+                "max": 0.2924025508448354
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.014683425145759694,
+                "p95": 0.06670219436095713,
+                "p99": 0.09147602642876727,
+                "max": 0.2924025508448354
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.014683425145759694,
+                "p95": 0.06670219436095713,
+                "p99": 0.09147602642876727,
+                "max": 0.2924025508448354
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 14,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.014683425145759694,
+                "p95": 0.06670219436095713,
+                "p99": 0.09147602642876727,
+                "max": 0.2924025508448354
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004719692830766262,
+                "p95": 0.02325264769209146,
+                "p99": 0.03341937864460793,
+                "max": 0.1328782466455266
+              },
+              "wraps": 0,
+              "checked_ring_values": 189681664,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004733693472837586,
+                "p95": 0.023243974350945655,
+                "p99": 0.033479568441289576,
+                "max": 0.13337849400251056
+              },
+              "wraps": 0,
+              "checked_ring_values": 292237816,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 16,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004733693472837586,
+                "p95": 0.023243974350945655,
+                "p99": 0.033479568441289576,
+                "max": 0.13337849400251056
+              },
+              "wraps": 0,
+              "checked_ring_values": 323695096,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.004677885389258806,
+                "p95": 0.02200465027521601,
+                "p99": 0.03199277968304653,
+                "max": 0.13337849400251056
+              },
+              "wraps": 0,
+              "checked_ring_values": 126091264,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0046105790743642995,
+                "p95": 0.021992528451540323,
+                "p99": 0.03196394007885409,
+                "max": 0.13337849400251056
+              },
+              "wraps": 0,
+              "checked_ring_values": 189567484,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 32,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.0046105790743642995,
+                "p95": 0.021992528451540323,
+                "p99": 0.03196394007885409,
+                "max": 0.13337849400251056
+              },
+              "wraps": 0,
+              "checked_ring_values": 198414844,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.00394582347719223,
+                "p95": 0.020368308951572975,
+                "p99": 0.030050486910132783,
+                "max": 0.12046932153630147
+              },
+              "wraps": 0,
+              "checked_ring_values": 99573760,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.003948222044513683,
+                "p95": 0.020361820111567015,
+                "p99": 0.030050486910132783,
+                "max": 0.12046932153630147
+              },
+              "wraps": 0,
+              "checked_ring_values": 131293184,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 64,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.003948222044513683,
+                "p95": 0.020361820111567015,
+                "p99": 0.030050486910132783,
+                "max": 0.12046932153630147
+              },
+              "wraps": 0,
+              "checked_ring_values": 135159808,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "serial",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.003732128257891791,
+                "p95": 0.018781503392612777,
+                "p99": 0.027687645252639278,
+                "max": 0.12046932153630147
+              },
+              "wraps": 0,
+              "checked_ring_values": 96870400,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "hybrid-2",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.003732128257891791,
+                "p95": 0.018781503392612777,
+                "p99": 0.027687645252639278,
+                "max": 0.12046932153630147
+              },
+              "wraps": 0,
+              "checked_ring_values": 114368512,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            },
+            {
+              "f": 16,
+              "b": 128,
+              "carry": "tree",
+              "heads": [
+                0,
+                8
+              ],
+              "relative_l2": {
+                "p50": 0.003732128257891791,
+                "p95": 0.018781503392612777,
+                "p99": 0.027687645252639278,
+                "max": 0.12046932153630147
+              },
+              "wraps": 0,
+              "checked_ring_values": 115875840,
+              "zero_reference_count": 0,
+              "zero_reference_max_abs_l2": 0.0
+            }
+          ]
+        }
+      },
+      "fidelity": {},
+      "native_next_token": 2854,
+      "wall_seconds": 116.49299313896336
+    }
+  ],
+  "fp32_max_abs": 2.0265579223632812e-06,
+  "passes_fp32": true,
+  "fidelity_means": {
+    "512": {
+      "32": {
+        "logit_cosine": 0.9997796670504631,
+        "top1_agreement": 1.0,
+        "top5_set_agreement": 1.0,
+        "top5_overlap_fraction": 1.0,
+        "max_abs_logit_diff": 0.5089364051818848,
+        "wraps": 0,
+        "sequences": 1
+      },
+      "64": {
+        "logit_cosine": 0.999856429929556,
+        "top1_agreement": 1.0,
+        "top5_set_agreement": 1.0,
+        "top5_overlap_fraction": 1.0,
+        "max_abs_logit_diff": 0.3697648048400879,
+        "wraps": 0,
+        "sequences": 1
+      }
+    },
+    "2048": {
+      "32": {
+        "logit_cosine": 0.9996593399936685,
+        "top1_agreement": 1.0,
+        "top5_set_agreement": 1.0,
+        "top5_overlap_fraction": 1.0,
+        "max_abs_logit_diff": 0.500435471534729,
+        "wraps": 0,
+        "sequences": 1
+      },
+      "64": {
+        "logit_cosine": 0.9997162720249495,
+        "top1_agreement": 1.0,
+        "top5_set_agreement": 1.0,
+        "top5_overlap_fraction": 1.0,
+        "max_abs_logit_diff": 0.4213549494743347,
+        "wraps": 0,
+        "sequences": 1
+      }
+    }
+  },
+  "wall_seconds": 191.78453148994595
+}
