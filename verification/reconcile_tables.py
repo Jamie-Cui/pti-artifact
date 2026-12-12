@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Reconcile headline numerical tables from sanitized JSON result records.
-Standard library only; no external dependencies or model weights required.
+"""Reconcile headline numerical tables directly from sanitized JSON records.
+Python 3 standard library only; no GPU or model weights required.
 """
 import json
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_json(name):
-    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+def load_json(rel: str):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
 
 
 def check_table1():
     print("=== Table 1: Plaintext Fixed-Point Fidelity (Qwen3.5-0.8B) ===")
-    d2 = load_json("day2_closure_results.json")["fidelity"]
+    d2 = load_json("results/fidelity_panel_a.json")["fidelity"]
     print("[Panel A: 24 prompts, final-token logits]")
     for T in ("512", "2048"):
         for mode in ("wy_serial", "wy_hybrid3", "wy_fused_hybrid3"):
@@ -28,7 +28,7 @@ def check_table1():
                 f"cos={r['mean_logit_cosine']:.6f} "
                 f"max|d|={r['max_abs_logit_diff']:.3f}"
             )
-    c = load_json("day4_qwen35_closing_summary.json")["fidelity_by_T"]
+    c = load_json("results/fidelity_panel_c.json")["fidelity_by_T"]
     print("[Panel C: 4 windows per length, sequence-wide & final-token]")
     for T in ("512", "2048", "8192"):
         for mode in ("wy_serial", "wy_fused_serial", "wy_hybrid3", "wy_fused_hybrid3"):
@@ -45,7 +45,7 @@ def check_table1():
 
 def check_table2_and_4c():
     print("\n=== Table 2 & Table 4C: Standalone 2PC Measurements ===")
-    runs = load_json("day6_patch_suite.json")["runs"] + load_json("day6_dual_gpu_suite.json")["runs"]
+    runs = load_json("results/mixer_512_crossover.json")["runs"] + load_json("results/mixer_2k_8k.json")["runs"]
     groups = defaultdict(list)
     for r in runs:
         if r.get("kind") != "bench":
@@ -69,7 +69,7 @@ def check_table2_and_4c():
 
 def check_table5():
     print("\n=== Table 5: Linked 24-Layer Qwen3.5-0.8B Communication Ledger ===")
-    led = load_json("day4_full_model_ledger.json")
+    led = load_json("results/ledger_24layer.json")
     for r in led["rows"]:
         print(
             f"  T={r['T']:>5} {r['model']:<18} {r['mode']:<18} "
@@ -78,8 +78,8 @@ def check_table5():
 
 
 def check_e2e():
-    print("\n=== Timed 24-Layer Synthetic Architectural Proxy (day6_e2e_suite.json) ===")
-    runs = load_json("day6_e2e_suite.json")["runs"]
+    print("\n=== Timed 24-Layer Synthetic Architectural Proxy (results/e2e_24layer.json) ===")
+    runs = load_json("results/e2e_24layer.json")["runs"]
     for i, r in enumerate(runs, 1):
         online_gb = (r.get("tx_bytes", 0) + r.get("rx_bytes", 0)) / 1e9
         dealer_tb = r.get("dealer_bytes", 0) / 1e12

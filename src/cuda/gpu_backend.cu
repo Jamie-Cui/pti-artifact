@@ -2,7 +2,7 @@
 // - Shared-memory AES-128 T-tables (zero __constant__ warp serialization)
 // - Bit-exact GPU DCF compare, register-only 256-thread DPF LUT eval, tiled mod-64 GEMM
 // - GPU dealer DCF/DPF keygen (shift, sign_bit, lookup) with counter-based AES-128 PRG
-#include "day6_gpu_backend.h"
+#include "gpu_backend.h"
 
 #include <cuda_runtime.h>
 

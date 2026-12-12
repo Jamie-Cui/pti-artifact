@@ -17,7 +17,7 @@ import time
 import numpy as np
 
 sys.dont_write_bytecode = True
-import run_day1b_qwen35_probe as day1
+import probe_qwen35 as day1
 
 torch = day1.torch
 MODES = ("wy_serial", "wy_fused_serial", "wy_hybrid3", "wy_fused_hybrid3")

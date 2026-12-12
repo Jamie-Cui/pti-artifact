@@ -13,7 +13,7 @@ import numpy as np
 
 # A local smoke test and importing the immutable Day 1b probe need no cache files.
 sys.dont_write_bytecode = True
-import run_day1b_qwen35_probe as day1
+import probe_qwen35 as day1
 
 BLOCK = 128
 FRAC = 16

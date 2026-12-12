@@ -10,7 +10,7 @@ import sys
 
 sys.dont_write_bytecode = True
 
-import day1b_fss_carry_ledger as fss
+import fss_carry_ledger as fss
 
 F = 16
 B = D = 128

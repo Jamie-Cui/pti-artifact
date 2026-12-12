@@ -519,14 +519,14 @@ def load(name):
 
 
 def empirical():
-    source = (BASE/"day3_gdn_2pc_batched.cpp").read_bytes()
+    source = (BASE/"src/reference/batched_ref_2pc.cpp").read_bytes()
     require(sha256(source).hexdigest() ==
             "8ec86b55fbd705be2118c882927b9af7df531cc192a85fa1d715b22009705125",
             "Day 3 schedule or gate source changed; recheck the source-to-proof mapping")
-    d = load("day1b_qwen35_results.json")
-    smoke = load("day1b_qwen35_smoke.json")
-    closure = load("day2_closure_results.json")
-    bench = load("day2_bench_wy_all.json")
+    d = load("results/calibration_main.json")
+    smoke = load("results/calibration_smoke.json")
+    closure = load("results/fidelity_panel_a.json")
+    bench = load("results/wy_h1_ref.json")
     require(d['revision'] == smoke['revision'] == closure['revision'] ==
             '2b48083dfa97c3cbf0220cf1a5e6cffe0a511157', "checkpoint provenance")
     rows = {(s['length'],int(layer)):row for s in d['sequences'] for layer,row in s['layers'].items()}

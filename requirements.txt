@@ -1,0 +1,6 @@
+# Core verification, ledger, and table reconciliation require Python 3.9+ stdlib only.
+# Optional dependencies below are needed ONLY if rerunning plaintext Qwen3.5-0.8B
+# checkpoint fidelity scripts under benchmarks/fidelity/ after downloading public weights:
+# numpy>=1.24
+# torch>=2.2
+# transformers>=4.45
